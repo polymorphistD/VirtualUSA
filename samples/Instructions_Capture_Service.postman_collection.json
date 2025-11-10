@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Instructions Capture Service API",
+    "description": "Postman collection for Instructions Capture Service API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "instructions-capture-service"
+  },
+  "item": [
+    {
+      "name": "Trade Controller",
+      "item": [
+        {
+          "name": "Upload CSV File",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "trades_sample.csv",
+                  "description": "CSV file containing trade instructions"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/upload/csv",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trades", "upload", "csv"]
+            },
+            "description": "Upload a CSV file containing trade instructions. The file should contain columns: account_number, security_id, trade_type, quantity, price, trade_date, currency."
+          },
+          "response": []
+        },
+        {
+          "name": "Upload JSON File (Single Object)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "trades_sample_single.json",
+                  "description": "JSON file containing a single trade instruction"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/upload/json",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trades", "upload", "json"]
+            },
+            "description": "Upload a JSON file containing a single trade instruction object."
+          },
+          "response": []
+        },
+        {
+          "name": "Upload JSON File (Array)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "trades_sample_array.json",
+                  "description": "JSON file containing an array of trade instructions"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/upload/json",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trades", "upload", "json"]
+            },
+            "description": "Upload a JSON file containing an array of trade instruction objects."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for uploading and processing trade instructions"
+    },
+    {
+      "name": "Swagger UI",
+      "item": [
+        {
+          "name": "Get Swagger UI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui.html",
+              "host": ["{{baseUrl}}"],
+              "path": ["swagger-ui.html"]
+            },
+            "description": "Access Swagger UI for API documentation"
+          },
+          "response": []
+        },
+        {
+          "name": "Get OpenAPI JSON",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/api-docs",
+              "host": ["{{baseUrl}}"],
+              "path": ["v3", "api-docs"]
+            },
+            "description": "Get OpenAPI specification in JSON format"
+          },
+          "response": []
+        }
+      ],
+      "description": "Swagger/OpenAPI documentation endpoints"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ]
+}
+

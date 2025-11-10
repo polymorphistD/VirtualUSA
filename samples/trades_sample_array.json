@@ -1,0 +1,48 @@
+[
+  {
+    "accountNumber": "123456789012",
+    "securityId": "AAPL",
+    "tradeType": "Buy",
+    "quantity": 100,
+    "price": 150.50,
+    "tradeDate": "2024-01-15",
+    "currency": "USD"
+  },
+  {
+    "accountNumber": "234567890123",
+    "securityId": "MSFT",
+    "tradeType": "Sell",
+    "quantity": 50,
+    "price": 380.25,
+    "tradeDate": "2024-01-16",
+    "currency": "USD"
+  },
+  {
+    "accountNumber": "345678901234",
+    "securityId": "GOOGL",
+    "tradeType": "Buy",
+    "quantity": 75,
+    "price": 142.75,
+    "tradeDate": "2024-01-17",
+    "currency": "USD"
+  },
+  {
+    "accountNumber": "456789012345",
+    "securityId": "AMZN",
+    "tradeType": "Sell",
+    "quantity": 200,
+    "price": 95.40,
+    "tradeDate": "2024-01-18",
+    "currency": "USD"
+  },
+  {
+    "accountNumber": "567890123456",
+    "securityId": "TSLA",
+    "tradeType": "Buy",
+    "quantity": 25,
+    "price": 245.80,
+    "tradeDate": "2024-01-19",
+    "currency": "USD"
+  }
+]
+

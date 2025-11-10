@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    
+    <!-- Define the log file location -->
+    <property name="LOG_FILE" value="${LOG_FILE:-logs/application.log}"/>
+    
+    <!-- Console Appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN:-%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n}</pattern>
+        </encoder>
+    </appender>
+    
+    <!-- Rolling File Appender with Size and Time-based Rotation -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        
+        <!-- Rolling Policy: Size and Time-based -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- Rotate daily -->
+            <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz</fileNamePattern>
+            
+            <!-- Maximum file size before rotation (10MB) -->
+            <maxFileSize>10MB</maxFileSize>
+            
+            <!-- Keep logs for 30 days -->
+            <maxHistory>30</maxHistory>
+            
+            <!-- Total size cap for all archived logs (1GB) -->
+            <totalSizeCap>1GB</totalSizeCap>
+            
+            <!-- Clean history on startup -->
+            <cleanHistoryOnStart>false</cleanHistoryOnStart>
+        </rollingPolicy>
+        
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    
+    <!-- Root Logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+    
+    <!-- Application-specific Logger -->
+    <logger name="com.example.instructions" level="DEBUG"/>
+    
+    <!-- Spring Framework Loggers -->
+    <logger name="org.springframework" level="INFO"/>
+    <logger name="org.springframework.kafka" level="INFO"/>
+    
+    <!-- Kafka Loggers -->
+    <logger name="org.apache.kafka" level="WARN"/>
+</configuration>
+

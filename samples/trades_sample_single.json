@@ -1,0 +1,10 @@
+{
+  "accountNumber": "123456789012",
+  "securityId": "AAPL",
+  "tradeType": "Buy",
+  "quantity": 100,
+  "price": 150.50,
+  "tradeDate": "2024-01-15",
+  "currency": "USD"
+}
+
